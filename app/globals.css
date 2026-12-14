@@ -162,34 +162,13 @@
   }
 }
 
-/* marquee band: cropped glyphs with a bottom fade, looping on its own layer */
+/* marquee band: static oversized line, cropped at the bottom only */
 .marquee {
   overflow: hidden;
   height: 96px;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 96%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 96%);
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  margin-top: -62px;
-  animation: marquee 45s linear infinite;
-  will-change: transform;
-}
-
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    transform: none;
-  }
 }
