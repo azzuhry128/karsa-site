@@ -1,26 +1,195 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* karsa */
+  --karsa-white: #f7f3eb;
+  --karsa-primary: #1c2a24;
+  --karsa-green: #33513e;
+  --karsa-blue: #1c2b3a;
+  --karsa-orange: #be5b3c;
+  --karsa-text: #eceff4;
+  --karsa-black: #000000;
+
+  /* site additions, measured from the reference capture */
+  --karsa-line: #bab7b1;
+  --karsa-watermark: #f3efe7;
+
+  /* nord */
+  --nord-darkest: #2e3440;
+  --nord-success: #a3be8c;
+  --nord-warning: #ebcb8b;
+  --nord-error: #bf616a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-karsa-white: var(--karsa-white);
+  --color-karsa-primary: var(--karsa-primary);
+  --color-karsa-green: var(--karsa-green);
+  --color-karsa-orange: var(--karsa-orange);
+  --color-karsa-text: var(--karsa-text);
+  --color-karsa-black: var(--karsa-black);
+  --color-karsa-line: var(--karsa-line);
+  --color-karsa-watermark: var(--karsa-watermark);
+  --color-nord-darkest: var(--nord-darkest);
+
+  --breakpoint-desk: 1120px;
+
+  --font-display: var(--font-display-face);
+  --font-sans: var(--font-inter);
+  --font-logo: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--karsa-white);
+    color: var(--karsa-black);
+  }
+
+  body {
+    font-family:
+      var(--font-inter),
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--karsa-primary);
+    color: var(--karsa-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--karsa-green);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .t-display-xl {
+    font-family: var(--font-display-face), ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.005em;
+  }
+
+  .t-display-md {
+    font-family: var(--font-display-face), ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.005em;
+  }
+
+  .t-heading-sans {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 42px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .t-card-title {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .t-body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .t-body-sm {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .t-eyebrow {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .t-nav {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .t-button {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  .t-logo {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .t-marquee {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 160px;
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+
+/* marquee band: cropped glyphs with a bottom fade, looping on its own layer */
+.marquee {
+  overflow: hidden;
+  height: 96px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 96%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  margin-top: -62px;
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
 }

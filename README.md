@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# karsa-site
 
-## Getting Started
+The KARSA landing page: a static Next.js build of the desktop reference (`main_landing_page`, 1280 px), rebuilt in the Karsa palette and structured so the next pages drop in without touching the shell.
 
-First, run the development server:
+- Framework: Next.js 16 (App Router, JavaScript, no TypeScript)
+- Output: Next.js standalone server (`.next/standalone`), deployed as a Node.js app and built from GitHub — no CMS
+- Styling: Tailwind CSS v4 with `@theme` mapped to the Karsa CSS variables
+- Fonts: Playfair Display (display), Inter (body), Manrope (logo and marquee), self-hosted at build
+- Tests: Vitest + Testing Library for the content contract, the link registry and the DOM contract
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # localhost:3000
+npm run build      # standalone build in .next/ + assets copied in
+npm start          # node .next/standalone/server.js (port 3000)
+npm test           # vitest run
+npm run lint       # eslint
+npm run format     # prettier --write
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Path | What it holds |
+|---|---|
+| `app/(site)/layout.jsx` | Site shell: skip link, sticky header, `main` |
+| `app/(site)/page.jsx` | The landing page: six sections, nothing else |
+| `app/globals.css` | Palette tokens, type utilities, marquee keyframes |
+| `src/content/landing.js` | Every string, image and section on the page |
+| `src/content/links.js` | Every navigation item, CTA and social destination |
+| `src/content/routes.js` | Route list driving `sitemap.xml`, `robots.txt` |
+| `src/components/ui/` | `Container`, `SectionHeader`, `Heading`, `Button`, `MediaFrame` |
+| `src/components/layout/` | `SiteHeader`, `Logo` |
+| `src/components/sections/` | `Hero`, `Ecosystem`, `FeatureRows`, `Portfolio`, `ClosingCta`, `Marquee` |
+| `public/images/` | Six photographs, named in `02-design.md` |
+| `docs/DEVLOG.md` | Measurements, decisions, deviations, what is still placeholder |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing copy
 
-## Learn More
+Change text in `src/content/landing.js` and nothing else. Components never author a sentence; `tests/content.contract.test.js` asserts the copy that must not drift ("Projek", "Mesin & perlengkapan", uppercase KARSA inside headings, "3D" with no space).
 
-To learn more about Next.js, take a look at the following resources:
+## Adding the next page
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Add `app/(site)/<segment>/page.jsx` plus its content module under `src/content/`.
+2. Add the route to `src/content/routes.js`.
+3. Promote the matching nav entry in `src/content/links.js` from `intent` to the real `href`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The header, tokens and section primitives are inherited; do not re-implement them.
 
-## Deploy on Vercel
+## Placeholders before launch
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/content/links.js` holds `PLACEHOLDER` values for the store, WhatsApp, Instagram and TikTok destinations. The build logs one warning per placeholder. Replace them before shipping; `tests/links.test.js` fails once a placeholder is removed without a real URL.
