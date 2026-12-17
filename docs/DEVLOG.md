@@ -133,3 +133,9 @@ Verified on the built app: at 1280 px the logo displays 263 × 88 from the 2048 
 ## 2026-12-15 — Version bump (v0.1.9)
 
 The document set and `package.json` move from 0.1.8 to 0.1.9 for the header logo asset: the supplied `karsa-logo.jpg` replaces the drawn green square, wordmark, rule and tagline, and the PRD documents, changelog and this log now carry 0.1.9.
+
+## 2026-12-17 — Transparent header logo
+
+`Logo.jsx` now uses `public/images/karsa-logo.webp` (1024 × 343, RGBA WebP with transparency) instead of the 2048 × 685 JPEG. The supplied source was an 8480 × 2835 transparent PNG; it was resized to 1024 × 343 and encoded at WebP quality 95 (114 KB), preserving the 2.99 aspect ratio and the existing 44 px / 88 px rendering. The old `karsa-logo.jpg` is removed.
+
+Verified: `npm run build` passes and serves `/images/karsa-logo.webp` with 200; the header still renders at 132 × 44 below 400 px and 263 × 88 at 1280 px.

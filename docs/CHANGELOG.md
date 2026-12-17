@@ -10,6 +10,7 @@ All notable changes to the KARSA site, in version order. Versions match the PRD 
 - PRD set 01–04 bumped to 1.2.0; `package.json` and README read 1.2.0.
 - `npm run build` with the Webpack script passes; the standalone server returns 200 for `/`, `/store`, and the CSS chunk.
 - A successful build does not by itself guarantee serving: if `/` returns 403 after a successful build, check the Node app status, start command (`npm start` → `.next/standalone/server.js`), Node 24, and document root/proxy; a static document root has no `index.html`.
+- Header logo replaced with the supplied transparent `public/images/karsa-logo.webp` (1024 × 343 WebP), rendered at the same 88 px / 44 px sizes; the old `karsa-logo.jpg` is removed.
 
 ## 0.1.9 — header logo asset
 
