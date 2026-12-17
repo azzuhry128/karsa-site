@@ -15,16 +15,16 @@ export const SiteHeader = () => {
   const store = nav.find((item) => item.id === 'store');
 
   return (
-    <header className="sticky top-0 z-50 h-[96px] w-full rounded-bl-2xl rounded-br-2xl border border-karsa-line bg-karsa-white max-[400px]:h-auto desk:h-[160px]">
-      <Container className="relative -top-[3px]">
-        <div className="relative flex h-[96px] w-full items-center">
-          <div className="flex w-full items-center max-[400px]:absolute max-[400px]:inset-x-0 max-[400px]:justify-center">
+    <header className="sticky top-0 z-50 h-[96px] w-full rounded-bl-2xl rounded-br-2xl ring-1 ring-inset ring-karsa-line bg-karsa-white max-[400px]:h-auto desk:h-[160px]">
+      <Container className="h-[96px] desk:h-full">
+        <div className="relative flex h-[96px] w-full items-center justify-between desk:h-full">
+          <div className="flex items-center max-[400px]:absolute max-[400px]:inset-x-0 max-[400px]:justify-center">
             <Logo />
           </div>
 
           <nav
             aria-label={site.navLabel}
-            className="flex items-center gap-[18px] max-[400px]:hidden desk:gap-[24px]"
+            className="flex min-w-max shrink-0 items-center gap-[18px] max-[400px]:hidden desk:gap-[24px]"
           >
             {businessItems.map((item) => (
               <a
@@ -32,10 +32,10 @@ export const SiteHeader = () => {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-[14px] text-karsa-black"
+                className="flex min-w-fit items-center gap-[14px] whitespace-nowrap text-karsa-black"
               >
                 <Icon name={item.icon} className="h-6 w-6" />
-                <span className="t-nav hidden desk:inline">{item.label}</span>
+                <span className="t-nav hidden min-w-fit whitespace-nowrap desk:inline">{item.label}</span>
                 <span className="sr-only"> {site.externalHint}</span>
               </a>
             ))}
@@ -43,7 +43,7 @@ export const SiteHeader = () => {
             {store ? (
               <a
                 href={store.href}
-                className="t-button flex h-9 items-center gap-[10px] rounded-full bg-karsa-primary px-6 text-karsa-text transition-colors duration-150 hover:bg-karsa-green"
+                className="t-button flex h-9 min-w-fit items-center gap-[10px] whitespace-nowrap rounded-full bg-karsa-primary px-6 text-karsa-text transition-colors duration-150 hover:bg-karsa-green"
               >
                 <Icon name={store.icon} className="h-5 w-5" />
                 <span>{store.label}</span>

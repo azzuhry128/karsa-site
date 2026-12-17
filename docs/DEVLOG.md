@@ -139,3 +139,9 @@ The document set and `package.json` move from 0.1.8 to 0.1.9 for the header logo
 `Logo.jsx` now uses `public/images/karsa-logo.webp` (1024 × 343, RGBA WebP with transparency) instead of the 2048 × 685 JPEG. The supplied source was an 8480 × 2835 transparent PNG; it was resized to 1024 × 343 and encoded at WebP quality 95 (114 KB), preserving the 2.99 aspect ratio and the existing 44 px / 88 px rendering. The old `karsa-logo.jpg` is removed.
 
 Verified: `npm run build` passes and serves `/images/karsa-logo.webp` with 200; the header still renders at 132 × 44 below 400 px and 263 × 88 at 1280 px.
+
+## 2026-12-17 — Desktop header: full-width nav labels and vertical centering
+
+The header row is now `justify-between`; the logo wrapper no longer has `w-full`, the nav is `min-w-max shrink-0`, and the nav links/labels are `min-w-fit whitespace-nowrap`. The header border moved to `ring-1 ring-inset ring-karsa-line`, so the content box is the full 160 px header height; the Container and inner row use `h-[96px] desk:h-full` with `items-center`, centering the content. The `-top-[3px]` offset is removed.
+
+Verified at 1280, 1024 and 399 px with a headless Chrome layout probe: header, container and inner row measure 160 / 160 / 160 px at desktop and 96 / 96 / 96 px at 399; the logo and nav centres equal the header centre; the three desktop labels measure 123 / 85 / 97 px at 20 px line height with `scrollWidth === clientWidth`; at 399 px the logo is centred and the menu button replaces the nav.
