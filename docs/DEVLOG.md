@@ -14,14 +14,14 @@ The reference is the 1280 × 4678 capture `main_landing_page`. Measurements were
 
 Final landmark offsets (render minus reference, at 1280 px):
 
-| Landmark | Offset |
-|---|---|
-| Header content, hero media, hero copy, hero buttons | 0 |
-| Ecosystem heading, lede, cards, card title/body/button | 0 / 0 / 0 / 0 / 0 / 0 |
-| Feature row A (eyebrow, h2, media, label, h3, body, button) | 0 |
-| Feature row B | 0 |
-| Portfolio eyebrow, h2, lede, tiles | +1 |
-| Closing CTA panel, heading, button, marquee | 0 |
+| Landmark                                                    | Offset                |
+| ----------------------------------------------------------- | --------------------- |
+| Header content, hero media, hero copy, hero buttons         | 0                     |
+| Ecosystem heading, lede, cards, card title/body/button      | 0 / 0 / 0 / 0 / 0 / 0 |
+| Feature row A (eyebrow, h2, media, label, h3, body, button) | 0                     |
+| Feature row B                                               | 0                     |
+| Portfolio eyebrow, h2, lede, tiles                          | +1                    |
+| Closing CTA panel, heading, button, marquee                 | 0                     |
 
 Every section lands within ±3 px of the reference; the tolerance in `01-requirements.md` is ±8 px.
 
@@ -70,7 +70,6 @@ The OG cover (`public/brand/og-cover.png`, 1200×630) is generated with system f
 
 Page-specific JavaScript: 0 KB (no client components; the marquee is CSS). Fonts are self-hosted by `next/font`, images are local with explicit dimensions, and the hero image is `priority`. CLS is 0 by construction: every media box has an aspect ratio.
 
-
 ### Delivery model: standalone Node.js server (14 Dec 2026)
 
 The PRD moved the delivery from a static export to a Next.js Node.js app on Hostinger, so the build and run scripts changed to match.
@@ -83,3 +82,54 @@ The PRD moved the delivery from a static export to a Next.js Node.js app on Host
 - `npm test` 18/18, `npm run lint` clean, `npm run build` clean (four placeholder warnings only).
 
 Note for the Hostinger app: run `npm start` (or let the detected `next` start script run it) rather than a static file server, and confirm the app's Node version is 20+.
+
+## 2026-12-15 — Buttons, links and the Store page (v0.1.5)
+
+The 0.1.4 change set was applied, then refined by the owner and released as 0.1.5. No new colour, font or component was introduced.
+
+### What changed in the code
+
+- `src/content/links.js`: one registry with `linktree`, `driveMenu` and `drivePricelist`. The first three nav items are external (Drive pricelist, Drive menu, Linktree) and open in new tabs with `rel="noopener noreferrer"`; Store is internal and points to `/store`. The only CTA is `contact` → Linktree. All `PLACEHOLDER` URLs, `intent`/`fallback` fields and the `socials` list are gone.
+- The same Drive folder URL is used for menu and pricelist on purpose — a temporary link check, not an oversight.
+- `src/content/landing.js`: hero `ctas`, card `cta` fields, feature-row `cta` fields and `cta.socials` removed; card 1 renamed "Karsa Cafe".
+- `src/content/routes.js` adds `/store`; new `src/content/store.js` holds the "site under construction" heading and Home link.
+- `Hero`, `Ecosystem` and `FeatureRows` no longer render `Button`; `ClosingCta` no longer renders social icons. The `Button` primitive remains for "Hubungi Kami" and the Store page's Home link.
+- `Icon.jsx` drops the WhatsApp/Instagram/TikTok glyphs and adds `construction` and `home` (24 px, `currentColor`, `aria-hidden`).
+- New `StoreUnderConstruction` section and `app/(site)/store/page.jsx`, rendered inside the shared site shell with its own metadata.
+- Section `id`s are kept for structure although no link targets them; `scroll-mt-[176px]` remains harmless.
+- `--breakpoint-desk` changed from 1120 px to 1024 px to match the PRD's stacking rule. At 1280 px the layout is unchanged.
+- Tests: the eleven-CTA and social-link assertions were replaced with single-CTA/no-social assertions; added `store.dom.test.jsx` and `site-header.dom.test.jsx`.
+
+### Page length
+
+The owner confirmed 4678 px is only the reference capture's total length. Section vertical starts in `02-design.md` are reference guidance, not a pass/fail gate after the buttons were removed; no re-measurement was done and there is no page-height constraint. Layout geometry is still verified by overlay at 1280 px.
+
+## 2026-12-15 — Version alignment (v0.1.8)
+
+The 0.1.8 change set is documentation only. Requirement 14 was added to `01-requirements.md`, and `02-design.md`, `03-task.md` and `04-documentation.md` describe the narrow header (centred logo, MenuButton, expanding panel), the hoisted features header, text-above-image below 400 px, and a three-tile portfolio stack.
+
+No code changed: the hamburger, the hoist, the content order and the three-tile portfolio are specified but not implemented, and the last code change remains 0.1.7 (the closing line).
+
+`package.json` had been at 0.1.5 while the changelog and the PRD set were at 0.1.7/0.1.8; it now reads 0.1.8. `npm test` 27/27 and `npm run build` were not re-run because no code was touched.
+
+## 2026-12-15 — Implementation of v0.1.8
+
+`SiteHeader` is now a client component: it holds the open/closed state, hides the four desktop controls below 400 px, centres the logo there, shows a menu button, and renders an expanding panel with Studio, Cafe, Kontak, Store in order. Closing reuses the same button, and the header grows in flow to 335 px with the panel open.
+
+`FeatureRows` hoists the section header out of the row components, so "Interaksi Terpadu" / "Satu Tempat Banyak Kemungkinan" render once. Each row's media and text blocks carry `order-1`/`order-2` with a `max-[400px]` swap, so the text precedes the image below 400 px and the image leads at 1280.
+
+`landing.js` portfolio tiles are the first three only.
+
+Verified on the built standalone app: at 399 px the logo centres (192 px in a 384 px layout), the hamburger shows and the nav hides, the panel opens with four links in the right order and the header grows to 335 px, both feature rows put text above the image, and the portfolio stacks three tiles. At 1280 px the header is 160 px, the nav is visible, the rows are side by side (image right edge 669, text left 701) and the three tiles share one row.
+
+`npm test` 30/30, `npm run lint` clean, Prettier clean; `npm run build` and the standalone server serve the updated CSS and markup.
+
+## 2026-12-15 — Header logo asset
+
+The header no longer draws the green square, the Manrope wordmark, the rule or the tagline. `Logo.jsx` renders the supplied `public/images/karsa-logo.jpg` (2048 × 685) at 88 px tall on desktop and 44 px below 400 px, linked to `#hero` with the alternative text "Karsa — Ideas Make Real". The old `.bg-karsa-green` mark and `.t-logo` text are gone; `--karsa-green` now serves the focus ring and the Store pill hover fill only.
+
+Verified on the built app: at 1280 px the logo displays 263 × 88 from the 2048 × 685 source, and at 399 px it displays 132 × 44 centred in the header. `npm test` 30/30, lint clean, build and standalone server serving the asset with 200.
+
+## 2026-12-15 — Version bump (v0.1.9)
+
+The document set and `package.json` move from 0.1.8 to 0.1.9 for the header logo asset: the supplied `karsa-logo.jpg` replaces the drawn green square, wordmark, rule and tagline, and the PRD documents, changelog and this log now carry 0.1.9.

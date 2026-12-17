@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import LandingPage from '../app/(site)/page.jsx';
+
+const removedLabels = [
+  'Jelajahi Karsa',
+  'Mulai Projek',
+  'Jelajahi Menu',
+  'Mulai Projek 3D',
+  'Lihat Mesin',
+  'Kunjungi Kedai',
+  'Konsultasi Mesin',
+];
 
 describe('landing page DOM contract', () => {
   it('renders exactly one h1 with the hero headline', () => {
@@ -16,54 +26,46 @@ describe('landing page DOM contract', () => {
     expect(h2s).toEqual([
       'Ekosistem Kreasi KARSA',
       'Satu Tempat Banyak Kemungkinan',
-      'Satu Tempat Banyak Kemungkinan',
       'Dibuat di Karsa',
       'Wujudkan Ide Anda Bersama KARSA',
     ]);
   });
 
-  it('renders every section anchor target', () => {
+  it('retains the section ids', () => {
     const { container } = render(<LandingPage />);
     ['hero', 'ekosistem', 'kedai', 'studio', 'portofolio', 'kontak'].forEach((id) => {
       expect(container.querySelector(`#${id}`), `missing #${id}`).not.toBeNull();
     });
   });
 
-  it('renders the eleven calls to action with their labels', () => {
+  it('renders only the Hubungi Kami call to action, linked to the Linktree', () => {
     render(<LandingPage />);
-    const labels = [
-      'Jelajahi Karsa',
-      'Mulai Projek',
-      'Jelajahi Menu',
-      'Mulai Projek 3D',
-      'Lihat Mesin',
-      'Kunjungi Kedai',
-      'Konsultasi Mesin',
-      'Hubungi Kami',
-    ];
-
-    labels.forEach((label) => {
-      expect(screen.getAllByRole('link', { name: new RegExp(label) }).length).toBeGreaterThan(0);
+    const contact = screen.getByRole('link', { name: /Hubungi Kami/i });
+    expect(contact).toHaveAttribute('href', 'https://linktr.ee/karyarasainovasi');
+    expect(contact).toHaveAttribute('target', '_blank');
+    removedLabels.forEach((label) => {
+      expect(screen.queryByText(label), `${label} should be removed`).toBeNull();
     });
   });
 
-  it('renders three cards and six portfolio tiles', () => {
+  it('renders three cards and three portfolio tiles', () => {
     const { container } = render(<LandingPage />);
     expect(container.querySelectorAll('#ekosistem article')).toHaveLength(3);
-    expect(container.querySelectorAll('#portofolio img')).toHaveLength(6);
+    expect(container.querySelectorAll('#portofolio img')).toHaveLength(3);
   });
 
-  it('marks the marquee band as decorative', () => {
+  it('renders the closing line as a single line of text', () => {
     const { container } = render(<LandingPage />);
-    const band = container.querySelector('.marquee');
-    expect(band).toHaveAttribute('aria-hidden', 'true');
+    const line = container.querySelector('.t-closing');
+    expect(line).not.toBeNull();
+    expect(line.textContent).toBe('IDEAS MADE REAL');
+    expect(container.querySelector('.marquee')).toBeNull();
   });
 
-  it('names every social link', () => {
+  it('renders no social links', () => {
     render(<LandingPage />);
-    const kontak = document.querySelector('#kontak');
     ['WhatsApp', 'Instagram', 'TikTok'].forEach((name) => {
-      expect(within(kontak).getByRole('link', { name })).toBeInTheDocument();
+      expect(screen.queryByRole('link', { name }), `${name} should be removed`).toBeNull();
     });
   });
 });

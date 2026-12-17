@@ -1,8 +1,7 @@
 import { cta } from '@/content/landing';
-import { ctas, socials as socialLinks } from '@/content/links';
+import { ctas } from '@/content/links';
 import { Heading } from '@/components/ui/Heading';
 import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/icons/Icon';
 
 const toneClass = {
   light: 'font-light text-karsa-black',
@@ -31,25 +30,6 @@ export const ClosingCta = () => (
             );
           })}
         </div>
-
-        <ul className="mt-8 flex items-center gap-5 desk:absolute desk:bottom-[77px] desk:right-[40px] desk:mt-0">
-          {cta.socials.map((id) => {
-            const social = socialLinks.find((entry) => entry.id === id);
-            return (
-              <li key={id}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-karsa-black"
-                  aria-label={social.label}
-                >
-                  <Icon name={social.icon} className="h-6 w-6" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </div>
   </section>

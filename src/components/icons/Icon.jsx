@@ -26,23 +26,31 @@ const glyphs = {
       <circle cx="17.5" cy="20" r="1.4" />
     </>
   ),
-  whatsapp: (
+  construction: (
     <>
-      <path d="M12 3.4A8.5 8.5 0 0 0 5 16.4l-1.4 4.2 4.4-1.4A8.5 8.5 0 1 0 12 3.4Z" />
-      <path d="M9 9.2c0 3 2.4 5.4 5.4 5.4l.9-1.8-2-1-.8.9a4.6 4.6 0 0 1-1.8-1.8l.9-.8-1-2-1.6 1.1Z" />
+      <path d="M12 3.6 21 20H3L12 3.6Z" />
+      <path d="M12 9.5v5" />
+      <circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none" />
     </>
   ),
-  instagram: (
+  home: (
     <>
-      <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none" />
+      <path d="m3 10.5 9-7 9 7" />
+      <path d="M5.5 9.5V20h13V9.5" />
+      <path d="M10 20v-6h4v6" />
     </>
   ),
-  tiktok: (
+  menu: (
     <>
-      <path d="M14 3.6v10.2a3.4 3.4 0 1 1-3-3.4" />
-      <path d="M14 3.6c.4 2.5 2 4.1 4.6 4.3" />
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </>
+  ),
+  close: (
+    <>
+      <path d="m6 6 12 12" />
+      <path d="m18 6-12 12" />
     </>
   ),
 };

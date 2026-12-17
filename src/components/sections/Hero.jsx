@@ -1,9 +1,7 @@
 import { hero } from '@/content/landing';
-import { ctas } from '@/content/links';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
-import { Button } from '@/components/ui/Button';
 import { MediaFrame } from '@/components/ui/MediaFrame';
 
 export const Hero = () => (
@@ -25,16 +23,6 @@ export const Hero = () => (
           {hero.heading}
         </Heading>
         <p className="t-body-sm mt-[24px] max-w-[400px]">{hero.body}</p>
-        <div className="mt-[54px] flex gap-[15px]">
-          {hero.ctas.map((key) => {
-            const cta = ctas[key];
-            return (
-              <Button key={key} href={cta.href} size="hero">
-                {cta.label}
-              </Button>
-            );
-          })}
-        </div>
       </div>
 
       <MediaFrame image={hero.image} priority sizes="523px" />

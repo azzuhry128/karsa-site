@@ -3,7 +3,7 @@ import { Ecosystem } from '@/components/sections/Ecosystem';
 import { FeatureRows } from '@/components/sections/FeatureRows';
 import { Portfolio } from '@/components/sections/Portfolio';
 import { ClosingCta } from '@/components/sections/ClosingCta';
-import { Marquee } from '@/components/sections/Marquee';
+import { ClosingLine } from '@/components/sections/ClosingLine';
 
 const LandingPage = () => (
   <>
@@ -12,7 +12,7 @@ const LandingPage = () => (
     <FeatureRows />
     <Portfolio />
     <ClosingCta />
-    <Marquee />
+    <ClosingLine />
   </>
 );
 

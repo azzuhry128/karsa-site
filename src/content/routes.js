@@ -7,6 +7,13 @@ export const routes = [
     priority: 1,
     changeFrequency: 'monthly',
   },
+  {
+    path: '/store',
+    title: 'Toko — KARSA',
+    description: 'Halaman toko KARSA sedang dalam persiapan.',
+    priority: 0.5,
+    changeFrequency: 'monthly',
+  },
 ];
 
 export const siteUrl = 'https://karsa.id';

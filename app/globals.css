@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+
 :root {
   /* karsa */
   --karsa-white: #f7f3eb;
@@ -32,7 +33,7 @@
   --color-karsa-watermark: var(--karsa-watermark);
   --color-nord-darkest: var(--nord-darkest);
 
-  --breakpoint-desk: 1120px;
+  --breakpoint-desk: 1024px;
 
   --font-display: var(--font-display-face);
   --font-sans: var(--font-inter);
@@ -151,24 +152,13 @@
     letter-spacing: -0.03em;
   }
 
-  .t-marquee {
+  .t-closing {
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
     font-weight: 800;
-    font-size: 160px;
-    line-height: 0.78;
-    letter-spacing: -0.04em;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
     white-space: nowrap;
   }
-}
-
-/* marquee band: static oversized line, cropped at the bottom only */
-.marquee {
-  overflow: hidden;
-  height: 96px;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
 }
