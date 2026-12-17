@@ -145,3 +145,9 @@ Verified: `npm run build` passes and serves `/images/karsa-logo.webp` with 200; 
 The header row is now `justify-between`; the logo wrapper no longer has `w-full`, the nav is `min-w-max shrink-0`, and the nav links/labels are `min-w-fit whitespace-nowrap`. The header border moved to `ring-1 ring-inset ring-karsa-line`, so the content box is the full 160 px header height; the Container and inner row use `h-[96px] desk:h-full` with `items-center`, centering the content. The `-top-[3px]` offset is removed.
 
 Verified at 1280, 1024 and 399 px with a headless Chrome layout probe: header, container and inner row measure 160 / 160 / 160 px at desktop and 96 / 96 / 96 px at 399; the logo and nav centres equal the header centre; the three desktop labels measure 123 / 85 / 97 px at 20 px line height with `scrollWidth === clientWidth`; at 399 px the logo is centred and the menu button replaces the nav.
+
+## 2026-12-17 — Responsive closing line
+
+`.t-closing` now uses `font-size: clamp(24px, 9.5vw, 56px)`: 56 px remains the desktop size; at 399 / 360 / 320 px it renders at ~37.9 / 34.2 / 30.4 px and fits inside the container. The 56 px `nowrap` line was what pushed the document to 492 px at a 360 px viewport; after the clamp, `html.scrollWidth === window.innerWidth` at 360, 399, 500 and 1280.
+
+Residual overflow outside this change: at 320 px the fixed 48 px display headings still add ~3 px, and at 1024 px the fixed desktop grid columns (`568px` / `467px` plus gap) still overflow; both need the same fluid treatment separately.

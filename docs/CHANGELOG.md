@@ -12,6 +12,7 @@ All notable changes to the KARSA site, in version order. Versions match the PRD 
 - A successful build does not by itself guarantee serving: if `/` returns 403 after a successful build, check the Node app status, start command (`npm start` → `.next/standalone/server.js`), Node 24, and document root/proxy; a static document root has no `index.html`.
 - Header logo replaced with the supplied transparent `public/images/karsa-logo.webp` (1024 × 343 WebP), rendered at the same 88 px / 44 px sizes; the old `karsa-logo.jpg` is removed.
 - Desktop header fixed: the logo wrapper no longer consumes the full row; the nav is `min-w-max shrink-0`, links/labels are `min-w-fit whitespace-nowrap`, so Karsa 3D studio, Karsa Cafe and Kontak Kami render at full width; the header border is an inset ring so the content div matches the 160 px header height exactly, and the content is vertically centered.
+- Closing line now uses `font-size: clamp(24px, 9.5vw, 56px)`: 56 px on desktop, scaling down on narrow viewports so the single line fits without horizontal overflow.
 
 ## 0.1.9 — header logo asset
 
