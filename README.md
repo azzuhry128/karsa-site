@@ -7,7 +7,7 @@ The KARSA landing page and the Store under-construction page, built from the des
 - Styling: Tailwind CSS v4 with `@theme` mapped to the Karsa CSS variables
 - Fonts: Playfair Display (display), Inter (body), Manrope (logo and marquee), self-hosted at build
 - Tests: Vitest + Testing Library for the content contract, the link registry and the DOM contracts
-- Version: 0.1.5 (supersedes 0.1.4)
+- Version: 1.2.0 (supersedes 0.1.9)
 
 ## Scripts
 

@@ -3,6 +3,14 @@
 All notable changes to the KARSA site, in version order. Versions match the PRD set in
 `karsa-apps/site` (01-requirements, 02-design, 03-task, 04-documentation).
 
+## 1.2.0 — deployment build uses Webpack
+
+- The `build` script is now `next build --webpack && node scripts/copy-static.mjs`; `--webpack` is required because Next.js 16.5.1 defaults to Turbopack and the Hostinger build fails under it.
+- Hostinger deployment settings: Node.js 24, npm, build script `build` (the npm script name only, not the full command), output directory `.next`, root directory at the repo root. `scripts/copy-static.mjs` copies `.next/static` and `public/` into `.next/standalone`.
+- PRD set 01–04 bumped to 1.2.0; `package.json` and README read 1.2.0.
+- `npm run build` with the Webpack script passes; the standalone server returns 200 for `/`, `/store`, and the CSS chunk.
+- A successful build does not by itself guarantee serving: if `/` returns 403 after a successful build, check the Node app status, start command (`npm start` → `.next/standalone/server.js`), Node 24, and document root/proxy; a static document root has no `index.html`.
+
 ## 0.1.9 — header logo asset
 
 - The header logo is the supplied `public/images/karsa-logo.jpg` (2048 × 685), rendered 88 px tall on desktop and 44 px below 400 px, linked to `#hero` with the alternative text "Karsa — Ideas Make Real".
